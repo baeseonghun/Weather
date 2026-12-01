@@ -103,6 +103,25 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:4px 0 0;font-weight:80
 .badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:700;color:#0b1433;margin-left:6px}
 footer{color:var(--dim);font-size:13px;margin-top:18px}
 footer a{color:var(--dim)}
+/* 전국 날씨 지도 */
+.nat{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
+:root:not([data-device=mobile]) .nat{grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+.mapw{display:grid;place-items:center;padding:4px 0 6px}
+.kmap{width:100%;max-width:380px;height:auto;display:block;overflow:visible}
+.kr{fill:#e9f0fc;stroke:#c3d1ea;stroke-width:1.5;stroke-linejoin:round}
+.ld{stroke:#9fb0cf;stroke-width:1.2;stroke-dasharray:2 3;fill:none}
+.nm{cursor:pointer}.nm:focus{outline:none}
+.nm .bg{fill:#fff;stroke:#dfe6f2;stroke-width:1;filter:drop-shadow(0 2px 5px rgba(20,33,61,.16))}
+.nm:hover .bg,.nm:focus-visible .bg{stroke:var(--acc);stroke-width:1.6}
+.nm .tt{font-family:'Red Hat Display','Noto Sans KR',sans-serif;font-weight:800;font-size:16px;fill:#14213d}
+.nm .nn{font-size:11px;fill:#64708a}
+.nl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
+.nl li:hover{background:var(--hov)}
+.nl .nc b{display:block;font-size:16px}.nl .nc span{font-size:13px;color:var(--dim)}
+.nl .nt{text-align:right;font-family:'Red Hat Display',sans-serif;font-weight:800;font-size:24px;line-height:1.1}
+.nl .nt small{display:block;font-size:12px;font-weight:500;color:var(--dim)}
+:root[data-device=mobile] .nlist{display:none}
 /* 기기별 자동 해상도 — data-device는 스크립트가 화면 폭·화소 밀도를 보고 지정 */
 html{font-size:clamp(15px,.6vw + 12px,18px);-webkit-text-size-adjust:100%}
 :root{--fig:230px}
@@ -194,7 +213,7 @@ async function load(){
     const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl&hourly=temperature_2m,precipitation_probability,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max&timezone=auto&forecast_days=7&wind_speed_unit=ms`;
     const [w,a]=await Promise.all([fetch(u).then(r=>r.json()),fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=pm10,pm2_5`).then(r=>r.json()).catch(()=>null)]);
     if(w.error)throw new Error(w.reason);
-    data=w;air=a&&a.current?a.current:null;render();loadCities();
+    data=w;air=a&&a.current?a.current:null;render();loadCities();loadNation();
   }catch(e){$('#app').innerHTML=`<div class="status">날씨를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.<br><small>${esc(e.message||'')}</small></div>`}
 }
 
@@ -239,7 +258,8 @@ function render(){
       <span class="rail" title="${wmo(d.weather_code[i])[0]}"><i style="left:${a}%;width:${Math.max(b-a,3)}%;background:linear-gradient(90deg,${tcol(d.temperature_2m_min[i])},${tcol(d.temperature_2m_max[i])})"></i></span>
       <span class="hi">${T(d.temperature_2m_max[i])}°</span></li>`}).join('')}</ul>
     <div class="legend"></div><div class="lg"><span>${T(-10)}°</span><span>${T(8)}°</span><span>${T(22)}°</span><span>${T(35)}°</span></div>
-  </section>`;
+  </section>
+  ${nationCard()}`;
   const s=$('#chart');
   const draw=()=>{
     const W=s.clientWidth,H=s.clientHeight;if(!W)return;
@@ -309,6 +329,8 @@ function cityStrip(){
     <span class="ct">${w?T(w.current.temperature_2m)+'°':''}</span></button>`}).join('')}</section>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(!b)return;place={...CITIES[+b.dataset.city]};store.set('wx-place',place);window.scrollTo({top:0,behavior:'smooth'});load()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nation]');if(!b)return;const p=NATION[+b.dataset.nation];place={name:p.n,admin:'대한민국',lat:p.lat,lon:p.lon};store.set('wx-place',place);window.scrollTo({top:0,behavior:'smooth'});load()});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const b=e.target.closest&&e.target.closest('[data-nation]');if(b){e.preventDefault();b.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 // 기기 감지: 화면 폭 + 터치 여부 + 화소 밀도
 function setDevice(){
   const w=Math.min(window.innerWidth,document.documentElement.clientWidth||window.innerWidth);
@@ -372,6 +394,38 @@ function foodCard(c,d){
     <div class="fhead"><span class="fe" aria-hidden="true">${head[0]}</span><span><b>${head[1]}</b><span>${head[2]}</span></span></div>
     <ul class="fl">${list.map(id=>{const[e,n,r,tg]=F[id];return `<li><span class="fi" aria-hidden="true">${e}</span><span><b>${n}</b><span class="tag">${tg}</span><p>${r}</p></span></li>`}).join('')}</ul>
     <p class="note">${esc(place.name)}의 오늘 날씨(${wmo(c.weather_code)[0]}, ${T(tmin)}°~${T(tmax)}°)와 계절을 보고 골랐어요.</p></section>`;
+}
+// ---- 전국 날씨 지도: 서울·6개 광역시·제주 (해안선은 단순화한 그림) ----
+const NATION=[
+  {n:'서울',lat:37.5665,lon:126.978,cx:165,cy:92},{n:'인천',lat:37.4563,lon:126.7052,cx:42,cy:190},
+  {n:'대전',lat:36.3504,lon:127.3845,cx:176,cy:240},{n:'대구',lat:35.8714,lon:128.6014,cx:170,cy:336},
+  {n:'울산',lat:35.5384,lon:129.3114,cx:298,cy:300},{n:'부산',lat:35.1796,lon:129.0756,cx:296,cy:430},
+  {n:'광주',lat:35.1595,lon:126.8526,cx:152,cy:402},{n:'제주',lat:33.4996,lon:126.5312,cx:150,cy:540}];
+const KR=[[126.68,37.80],[126.35,37.70],[126.38,37.55],[126.55,37.42],[126.70,37.22],[126.75,37.05],[126.55,36.95],[126.13,36.88],[126.25,36.65],[126.50,36.35],[126.55,36.15],[126.65,35.98],[126.50,35.78],[126.50,35.60],[126.45,35.40],[126.30,35.10],[126.35,34.82],[126.35,34.55],[126.52,34.30],[126.78,34.45],[127.25,34.50],[127.35,34.58],[127.75,34.72],[127.50,34.85],[127.75,34.95],[128.05,34.95],[128.35,34.85],[128.65,34.88],[128.60,35.10],[128.95,35.05],[129.15,35.15],[129.30,35.35],[129.45,35.50],[129.45,35.80],[129.58,36.07],[129.40,36.30],[129.40,36.60],[129.40,36.95],[129.30,37.40],[129.05,37.62],[128.90,37.85],[128.60,38.20],[128.38,38.62],[128.00,38.32],[127.60,38.30],[127.25,38.33],[127.00,38.22],[126.82,38.05],[126.68,37.95]];
+const JJ=[[126.17,33.30],[126.25,33.45],[126.45,33.52],[126.70,33.55],[126.95,33.50],[126.97,33.38],[126.80,33.27],[126.55,33.23],[126.32,33.23]];
+const mx=lo=>(lo-125.8)*80.9, my=la=>(38.9-la)*100;
+function smooth(pts){const n=pts.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],f=m(pts[n-1],pts[0]);let d=`M${f[0].toFixed(1)},${f[1].toFixed(1)}`;
+  for(let i=0;i<n;i++){const p=pts[i],q=m(p,pts[(i+1)%n]);d+=`Q${p[0].toFixed(1)},${p[1].toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}`}return d+'Z'}
+let nation=null;
+function nationCard(){
+  const land=[KR,JJ].map(a=>`<path class="kr" d="${smooth(a.map(([lo,la])=>[mx(lo),my(la)]))}"/>`).join('');
+  const lines=NATION.map(p=>`<line class="ld" x1="${mx(p.lon).toFixed(1)}" y1="${my(p.lat).toFixed(1)}" x2="${p.cx}" y2="${p.cy}"/>`).join('');
+  const cards=NATION.map((p,i)=>{const w=nation&&nation[i],c=w&&w.current,x=mx(p.lon),y=my(p.lat);
+    const ic=c?icon(c.weather_code,c.is_day).replace('class="ico"',`x="${p.cx-40}" y="${p.cy-18}" width="34" height="34"`):'';
+    return `<g class="nm" data-nation="${i}" tabindex="0" role="button" aria-label="${p.n} 날씨 보기">
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${c?tcol(c.temperature_2m):'#9aa8c4'}" stroke="#fff" stroke-width="2"/>
+      <rect class="bg" x="${p.cx-42}" y="${p.cy-22}" width="84" height="44" rx="14"/>${ic}
+      <text class="tt" x="${p.cx-2}" y="${p.cy-1}">${c?T(c.temperature_2m)+'°':'…'}</text><text class="nn" x="${p.cx-2}" y="${p.cy+14}">${p.n}</text></g>`}).join('');
+  const list=NATION.map((p,i)=>{const w=nation&&nation[i],c=w&&w.current;if(!c)return '';
+    return `<li data-nation="${i}" tabindex="0" role="button"><span>${icon(c.weather_code,c.is_day).replace('class="ico"','width="44" height="44"')}</span><span class="nc"><b>${p.n}</b><span>${wmo(c.weather_code)[0]}</span></span><span class="nt" style="color:${tcol(c.temperature_2m)}">${T(c.temperature_2m)}°<small>${T(w.daily.temperature_2m_min[0])}° / ${T(w.daily.temperature_2m_max[0])}°</small></span></li>`}).join('');
+  return `<section class="card fade" id="nation"><h2>전국 날씨</h2>
+    <div class="nat"><div class="mapw"><svg class="kmap" viewBox="0 0 340 590" role="img" aria-label="전국 주요 도시 현재 날씨 지도">${land}${lines}${cards}</svg></div>
+    <ul class="nl nlist">${list}</ul></div>
+    <p class="note">서울·광역시와 제주의 지금 기온이에요. 카드를 누르면 그 도시의 자세한 날씨를 위에서 볼 수 있어요.</p></section>`;
+}
+async function loadNation(){
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${NATION.map(c=>c.lat)}&longitude=${NATION.map(c=>c.lon)}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`).then(r=>r.json());
+    nation=(Array.isArray(r)?r:[r]);const el=$('#nation');if(el)el.outerHTML=nationCard();}catch(e){}
 }
 function tile(k,v,u){return `<div class="tile"><div class="k">${k}</div><div class="v">${esc(v)}<small>${esc(u)}</small></div></div>`}
 function uvTxt(u){u=u||0;return u<3?'낮음':u<6?'보통':u<8?'높음':u<11?'매우높음':'위험'}
