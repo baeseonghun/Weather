@@ -57,7 +57,8 @@ header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:28p
 :root[data-device=tablet] .duo .hc{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fhead{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff3e2,#ffe7ec);border-radius:16px;padding:14px 16px;margin-bottom:10px}
 .fhead .fe{font-size:46px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
-.fhead b{display:block;font-size:19px;line-height:1.3}.fhead span{color:#8a5a3c;font-size:14px}
+.fhead b{display:block;font-size:19px;line-height:1.3;word-break:keep-all;text-wrap:balance}
+.fhead span,.ha b,.ha p,.fl b,.fl p,.note{word-break:keep-all;overflow-wrap:break-word}.fhead span{color:#8a5a3c;font-size:14px}
 .fl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .fl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .fl .fi{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px;background:#fff;border:1px solid var(--line);font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
@@ -89,7 +90,8 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:4px 0 0;font-weight:80
 .days{list-style:none;margin:0;padding:0}
 .days li{display:grid;grid-template-columns:64px 36px 44px 44px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .days li:first-child{border-top:0}
-.days .d{font-weight:700}.days .d small{display:block;font-weight:400;color:var(--dim);font-size:13px}
+.days .d{font-weight:700;color:#111}.days .d small{display:block;font-weight:400;color:inherit;opacity:.72;font-size:13px}
+.days .d.sat{color:#2f6fed}.days .d.sun{color:#e0412b}
 .days .p{color:#2f8fd0;font-size:13px;text-align:right;white-space:nowrap}
 .days .lo{color:var(--dim);text-align:right}.days .hi{text-align:left}
 .days .lo,.days .hi{font-family:"Red Hat Display",sans-serif;font-weight:800}
@@ -230,7 +232,7 @@ function render(){
   <section class="card fade"><h2>앞으로 24시간</h2><div class="fig" id="fig"><svg id="chart"></svg></div></section>
   <section class="card fade"><h2>7일 예보</h2>
     <ul class="days">${d.time.map((t,i)=>{const dt=new Date(t+'T00:00');const a=(d.temperature_2m_min[i]-lo)/(hi-lo||1)*100,b=(d.temperature_2m_max[i]-lo)/(hi-lo||1)*100;
-      return `<li><span class="d">${i===0?'오늘':wd[dt.getDay()]+'요일'}<small>${dt.getMonth()+1}/${dt.getDate()}</small></span>
+      return `<li><span class="d ${dt.getDay()===6?'sat':dt.getDay()===0?'sun':''}">${i===0?'오늘':wd[dt.getDay()]+'요일'}<small>${dt.getMonth()+1}/${dt.getDate()}</small></span>
       <span style="width:36px">${icon(d.weather_code[i],1).replace('class="ico"','width="36" height="36"')}</span>
       <span class="p">${d.precipitation_probability_max[i]>=20?d.precipitation_probability_max[i]+'%':''}</span>
       <span class="lo">${T(d.temperature_2m_min[i])}°</span>
