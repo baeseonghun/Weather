@@ -234,7 +234,7 @@ function render(){
   const s=$('#chart');
   const draw=()=>{
     const W=s.clientWidth,H=s.clientHeight;if(!W)return;
-    const top=34,bot=H-62,pl=10,pr=10,n=hrs.length-1;
+    const top=54,bot=H-62,pl=10,pr=10,n=hrs.length-1;
     const ts=hrs.map(x=>x.temp),mn=Math.min(...ts),mx=Math.max(...ts),rg=(mx-mn)||1;
     const X=i=>pl+(W-pl-pr)*i/n,Y=t=>bot-(t-mn)/rg*(bot-top);
     const pts=hrs.map((x,i)=>[X(i),Y(x.temp)]);
@@ -253,6 +253,16 @@ function render(){
       <text x="${px}" y="${H-8}" fill="#64708a" font-size="13" text-anchor="${anchor}">${i===0?'지금':+x.t.slice(11,13)+'시'}</text>
       ${x.p>=20?`<text x="${px}" y="${H-44-x.p/100*22}" fill="#2f8fd0" font-size="11" text-anchor="${anchor}">${x.p}%</text>`:''}`;
     });
+    // 일출(☀️)·일몰(🌙) 표시: 정확한 시각 위치에 점선 + 이모지 + 시각
+    const t0=Date.parse(hrs[0].t+':00Z'),suns=[];let sg='';
+    d.sunrise.forEach(x=>suns.push([x,1]));d.sunset.forEach(x=>suns.push([x,0]));
+    suns.forEach(([iso,rise])=>{const off=(Date.parse(iso+':00Z')-t0)/36e5;if(off<0||off>n)return;
+      const x=X(off),col=rise?'#d97706':'#6b5bd6',left=x>W-110;
+      sg+=`<line x1="${x}" x2="${x}" y1="28" y2="${H-24}" stroke="${col}" stroke-width="1.5" stroke-dasharray="3 4" opacity=".6"/>
+      <text x="${x}" y="22" font-size="18" text-anchor="middle" style="font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">${rise?'☀️':'🌙'}</text>
+      <text x="${left?x-14:x+14}" y="19" font-size="12" font-weight="700" fill="${col}" text-anchor="${left?'end':'start'}" font-family="Red Hat Display,Noto Sans KR,sans-serif">${rise?'일출':'일몰'} ${hm(iso)}</text>`;
+    });
+    g=sg+g;
     s.innerHTML=g;
   };
   new ResizeObserver(draw).observe(s);draw();
