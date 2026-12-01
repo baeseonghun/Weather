@@ -64,8 +64,10 @@ header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:28p
 .fl b{font-size:16px}.fl p{margin:0;font-size:14px;color:var(--dim)}
 .tag{display:inline-block;font-size:12px;color:#b4541a;background:#fff1e0;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
 .note{font-size:13px;color:var(--dim);margin:6px 0 4px}
-.credit{text-align:center;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
-.credit b{color:var(--ink)}
+.credit{text-align:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--dim);display:grid;gap:4px}
+.credit b{color:var(--ink)}.credit a{color:var(--acc);text-decoration:none;word-break:break-all}.credit a:hover{text-decoration:underline}
+.credit .cr{font-size:12.5px;margin-top:4px}
+.credit .ce{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-style:normal;margin-right:6px}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:28px}
 .place{color:var(--dim);font-size:15px}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:4px 0 0;font-weight:800}
@@ -139,7 +141,12 @@ html{font-size:clamp(15px,.6vw + 12px,18px);-webkit-text-size-adjust:100%}
   </header>
   <main id="app"><div class="status">날씨를 불러오는 중…</div></main>
   <footer>데이터: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · 미세먼지 등급은 한국 환경부 기준 · 10분마다 자동 갱신</footer>
-  <div class="credit">제작자 <b>배성훈</b></div>
+  <footer class="credit">
+    <div><i class="ce">👨‍💻</i>제작자 <b>배성훈</b></div>
+    <div><i class="ce">🗓️</i>제작일 <b>2026년 12월 1일</b></div>
+    <div><i class="ce">✉️</i>문의 <a href="mailto:baeseonghun123@gmail.com">baeseonghun123@gmail.com</a></div>
+    <div class="cr">© 2026 배성훈. All rights reserved.</div>
+  </footer>
 </div>
 <script>
 {
