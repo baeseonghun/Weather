@@ -12,8 +12,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /*
 VOICE: 밝고 깨끗한 아침 일기도 — 숫자가 주인공
@@ -24,9 +24,9 @@ LAYOUT: 검색 → 현재 날씨 → 시간별 곡선 → 7일 예보 + 상세 �
 */
 :root{--bg:#f6f8fc;--panel:#ffffff;--line:#e3e8f2;--ink:#14213d;--dim:#64708a;--acc:#2f6fed;--hov:#eef3fb;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#e8f0ff 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#e8f0ff 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip}
 .wrap{max-width:1080px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
-.num,h1,.big{font-family:"Red Hat Display","Noto Sans KR",sans-serif}
+.num,h1,.big{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.025em;font-weight:800}
 header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:28px}
 .search{position:relative;flex:1 1 280px}
 .search input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px;padding:0 16px 0 44px}
@@ -47,7 +47,7 @@ header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:28p
 .city:hover{background:var(--hov)}.city.on{border-color:var(--acc)}
 .city svg{width:44px;height:44px;flex:none}
 .city .cn{font-weight:700}.city .cs{font-size:13px;color:var(--dim)}
-.city .ct{margin-left:auto;font-family:'Red Hat Display',sans-serif;font-weight:800;font-size:28px;white-space:nowrap}
+.city .ct{margin-left:auto;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.025em;font-weight:800;font-size:28px;white-space:nowrap}
 .ha b{font-size:16px}.ha p{margin:0;color:var(--dim);font-size:14px}
 .lv{font-size:12px;font-weight:700;color:#fff;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:2px;white-space:nowrap}
 .duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-bottom:18px;align-items:stretch}
@@ -81,7 +81,7 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:4px 0 0;font-weight:80
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
 .tile .k{font-size:13px;color:var(--dim)}
-.tile .v{font-family:"Red Hat Display",sans-serif;font-size:22px;font-weight:800;white-space:nowrap}
+.tile .v{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.025em;font-size:22px;font-weight:800;white-space:nowrap}
 .tile .v small{font-size:13px;font-weight:500;color:var(--dim);margin-left:3px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 18px 12px;margin-bottom:18px}
 .card h2{font-size:15px;color:var(--dim);font-weight:500;margin:0 0 8px}
@@ -94,7 +94,7 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:4px 0 0;font-weight:80
 .days .d.sat{color:#2f6fed}.days .d.sun{color:#e0412b}
 .days .p{color:#2f8fd0;font-size:13px;text-align:right;white-space:nowrap}
 .days .lo{color:var(--dim);text-align:right}.days .hi{text-align:left}
-.days .lo,.days .hi{font-family:"Red Hat Display",sans-serif;font-weight:800}
+.days .lo,.days .hi{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.025em;font-weight:800}
 .rail{height:8px;border-radius:8px;background:#edf1f7;position:relative}
 .rail i{position:absolute;top:0;bottom:0;border-radius:8px}
 .legend{height:6px;border-radius:6px;background:linear-gradient(90deg,#3b4fd8,#4fc1c6,#f7e463,#e8452c);margin:10px 0 4px}
@@ -113,14 +113,14 @@ footer a{color:var(--dim)}
 .nm{cursor:pointer}.nm:focus{outline:none}
 .nm .bg{fill:#fff;stroke:#dfe6f2;stroke-width:1;filter:drop-shadow(0 2px 5px rgba(20,33,61,.16))}
 .nm:hover .bg,.nm:focus-visible .bg{stroke:var(--acc);stroke-width:1.6}
-.nm .tt{font-family:'Red Hat Display','Noto Sans KR',sans-serif;font-weight:800;font-size:16px;fill:#14213d}
+.nm .tt{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.025em;font-weight:800;font-size:16px;fill:#14213d}
 .nm .nn{font-size:11px;fill:#64708a}
 .isl{fill:#9db3da}.isl .il{font-size:11px;fill:#64708a}
 .nl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .nl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer}
 .nl li:hover{background:var(--hov)}
 .nl .nc b{display:block;font-size:16px}.nl .nc span{font-size:13px;color:var(--dim)}
-.nl .nt{text-align:right;font-family:'Red Hat Display',sans-serif;font-weight:800;font-size:24px;line-height:1.1}
+.nl .nt{text-align:right;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.025em;font-weight:800;font-size:24px;line-height:1.1}
 .nl .nt small{display:block;font-size:12px;font-weight:500;color:var(--dim)}
 :root[data-device=mobile] .nlist{display:none}
 /* 기기별 자동 해상도 — data-device는 스크립트가 화면 폭·화소 밀도를 보고 지정 */
@@ -279,7 +279,7 @@ function render(){
       if(i%step)return;
       const [px,py]=pts[i];const anchor=i===0?'start':i===n?'end':'middle';
       g+=`<circle cx="${px}" cy="${py}" r="4" fill="${tcol(x.temp)}" stroke="#fff" stroke-width="2"/>
-      <text x="${px}" y="${py-12}" fill="#14213d" font-size="14" font-weight="800" font-family="Red Hat Display,Noto Sans KR,sans-serif" text-anchor="${anchor}">${T(x.temp)}°</text>
+      <text x="${px}" y="${py-12}" fill="#14213d" font-size="14" font-weight="800" font-family="Pretendard Variable,Pretendard,-apple-system,Apple SD Gothic Neo,sans-serif" text-anchor="${anchor}">${T(x.temp)}°</text>
       <text x="${px}" y="${H-8}" fill="#64708a" font-size="13" text-anchor="${anchor}">${i===0?'지금':+x.t.slice(11,13)+'시'}</text>
       ${x.p>=20?`<text x="${px}" y="${H-44-x.p/100*22}" fill="#2f8fd0" font-size="11" text-anchor="${anchor}">${x.p}%</text>`:''}`;
     });
@@ -290,7 +290,7 @@ function render(){
       const x=X(off),col=rise?'#d97706':'#6b5bd6',left=x>W-110;
       sg+=`<line x1="${x}" x2="${x}" y1="28" y2="${H-24}" stroke="${col}" stroke-width="1.5" stroke-dasharray="3 4" opacity=".6"/>
       <text x="${x}" y="22" font-size="18" text-anchor="middle" style="font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">${rise?'☀️':'🌙'}</text>
-      <text x="${left?x-14:x+14}" y="19" font-size="12" font-weight="700" fill="${col}" text-anchor="${left?'end':'start'}" font-family="Red Hat Display,Noto Sans KR,sans-serif">${rise?'일출':'일몰'} ${hm(iso)}</text>`;
+      <text x="${left?x-14:x+14}" y="19" font-size="12" font-weight="700" fill="${col}" text-anchor="${left?'end':'start'}" font-family="Pretendard Variable,Pretendard,-apple-system,Apple SD Gothic Neo,sans-serif">${rise?'일출':'일몰'} ${hm(iso)}</text>`;
     });
     g=sg+g;
     s.innerHTML=g;
